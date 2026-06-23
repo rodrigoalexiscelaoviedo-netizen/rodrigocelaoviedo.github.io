@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rodrigo Cela Oviedo — Manager Comercial</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --off-white: #F6F4F0;
+  --ink: #111010;
+  --mid: #7A7670;
+  --light: #D4CFC8;
+  --xlight: #E8E4DE;
+  --accent: #B83A2E;
+  --accent-faint: rgba(184,58,46,0.07);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--off-white);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 20px 60px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(246,244,240,0.93);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--xlight);
+}
+.nav-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; font-weight: 400; letter-spacing: 0.3px;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--mid); text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--ink); text-decoration: none;
+  border-bottom: 1px solid var(--ink); padding-bottom: 2px;
+  transition: opacity 0.2s;
+}
+.nav-cta:hover { opacity: 0.45; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  padding: 140px 60px 80px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-top {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-eyebrow {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--mid); margin-bottom: 28px;
+  display: flex; align-items: center; gap: 14px;
+}
+.hero-eyebrow::before {
+  content: ''; display: inline-block; width: 28px; height: 1px;
+  background: var(--light);
+}
+
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(68px, 10vw, 152px);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -4px;
+  color: var(--ink);
+  margin-bottom: 56px;
+}
+.hero-name em { font-style: italic; color: var(--mid); }
+
+.hero-bottom {
+  border-top: 1px solid var(--light);
+  padding-top: 32px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: end;
+}
+
+.hero-statement {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-weight: 300; font-style: italic;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.hero-statement strong {
+  font-style: normal; font-weight: 500;
+  color: var(--accent);
+}
+
+.hero-right {
+  display: flex; flex-direction: column;
+  align-items: flex-end; gap: 10px;
+}
+.hero-right span {
+  font-size: 11px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--mid);
+}
+.availability {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--ink);
+}
+.availability::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2.2s ease infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.25} }
+
+/* ── MANIFIESTO ── */
+.manifiesto {
+  padding: 120px 60px;
+  background: var(--ink);
+  color: var(--off-white);
+}
+.manifiesto-inner { max-width: 860px; }
+.m-label {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 48px; display: block;
+}
+.manifiesto p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 300; line-height: 1.45;
+  color: var(--off-white); margin-bottom: 28px;
+}
+.manifiesto p em { font-style: italic; color: rgba(246,244,240,0.55); }
+.manifiesto p strong { font-style: normal; font-weight: 500; color: var(--off-white); }
+.m-signoff {
+  margin-top: 52px; padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 12px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: rgba(246,244,240,0.3);
+}
+
+/* ── SECTIONS BASE ── */
+.section {
+  padding: 96px 60px;
+  border-top: 1px solid var(--xlight);
+}
+.section-header {
+  display: flex; justify-content: space-between;
+  align-items: baseline; margin-bottom: 56px;
+}
+.s-num { font-size: 10px; letter-spacing: 2px; color: var(--light); }
+.s-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 4.5vw, 58px);
+  font-weight: 300; letter-spacing: -1.5px;
+  color: var(--ink); line-height: 1;
+}
+
+/* ── CÓMO LIDERO ── */
+.lidero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px; background: var(--xlight);
+}
+.lidero-cell {
+  background: var(--off-white);
+  padding: 44px 40px;
+  transition: background 0.3s;
+  cursor: default;
+}
+.lidero-cell:hover { background: var(--accent-faint); }
+.l-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; color: var(--accent);
+  margin-bottom: 18px; display: block;
+}
+.lidero-cell h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-weight: 400;
+  color: var(--ink); margin-bottom: 14px;
+  line-height: 1.2;
+}
+.lidero-cell p {
+  font-size: 14px; color: var(--mid);
+  line-height: 1.75; font-weight: 300;
+}
+
+/* ── IMPACTO ── */
+.impacto-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 72px;
+}
+.impacto-left { display: flex; flex-direction: column; gap: 24px; }
+.impacto-left h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 400;
+  line-height: 1.3; color: var(--ink);
+}
+.impacto-left p {
+  font-size: 14px; color: var(--mid); line-height: 1.8;
+}
+.impacto-tag {
+  display: inline-block;
+  font-size: 10px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--mid);
+  border: 1px solid var(--light);
+  padding: 6px 14px; margin-right: 6px; margin-bottom: 6px;
+}
+.impacto-tags { margin-top: 8px; }
+.impacto-steps { display: flex; flex-direction: column; }
+.i-step {
+  display: grid; grid-template-columns: 20px 1fr;
+  gap: 20px; padding: 22px 0;
+  border-bottom: 1px solid var(--xlight);
+}
+.i-step:last-child { border-bottom: none; }
+.i-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); margin-top: 5px;
+}
+.i-step h4 {
+  font-size: 13px; font-weight: 500;
+  color: var(--ink); margin-bottom: 6px; letter-spacing: 0.2px;
+}
+.i-step p {
+  font-size: 13px; color: var(--mid); line-height: 1.7;
+}
+
+/* ── NÚMEROS ── */
+.numeros-row {
+  display: grid; grid-template-columns: repeat(3,1fr);
+}
+.n-item {
+  padding: 48px 40px;
+  border-right: 1px solid var(--xlight);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.n-item:last-child { border-right: none; }
+.n-big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 7vw, 88px);
+  font-weight: 300; color: var(--ink);
+  line-height: 1; letter-spacing: -2px;
+}
+.n-big sup { font-size: 0.38em; vertical-align: super; color: var(--accent); }
+.n-label {
+  font-size: 11px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--mid);
+}
+.n-context { font-size: 13px; color: var(--light); line-height: 1.6; margin-top: 6px; }
+
+/* ── IA ── */
+.ia-intro {
+  max-width: 620px; margin-bottom: 52px;
+  font-size: 15px; color: var(--mid); line-height: 1.85;
+}
+.ia-grid {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 2px; background: var(--xlight);
+}
+.ia-cell {
+  background: var(--off-white);
+  padding: 32px 28px;
+  display: flex; flex-direction: column; gap: 14px;
+  transition: background 0.25s;
+}
+.ia-cell:hover { background: var(--accent-faint); }
+.ia-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; color: var(--accent);
+}
+.ia-cell h3 {
+  font-size: 14px; font-weight: 500;
+  color: var(--ink); letter-spacing: 0.2px;
+}
+.ia-cell p { font-size: 13px; color: var(--mid); line-height: 1.65; }
+.ia-tools {
+  margin-top: 40px; display: flex; flex-wrap: wrap; gap: 8px;
+}
+.ia-tool-tag {
+  font-size: 11px; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--mid);
+  border: 1px solid var(--light);
+  padding: 8px 16px;
+  transition: all 0.2s;
+}
+.ia-tool-tag:hover { border-color: var(--ink); color: var(--ink); }
+.ia-tool-tag.main { border-color: var(--ink); color: var(--ink); }
+
+/* ── TRAYECTORIA ── */
+.tray-item {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  gap: 40px; padding: 36px 0;
+  border-bottom: 1px solid var(--xlight);
+  align-items: start;
+}
+.tray-period {
+  font-size: 12px; letter-spacing: 0.8px;
+  color: var(--mid); padding-top: 4px;
+  line-height: 1.5;
+}
+.tray-main h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 400;
+  color: var(--ink); margin-bottom: 4px;
+}
+.tray-main .company {
+  font-size: 12px; color: var(--mid);
+  margin-bottom: 12px; letter-spacing: 0.3px;
+}
+.tray-main p {
+  font-size: 13px; color: var(--mid);
+  line-height: 1.75; max-width: 480px;
+}
+.tray-kpi { text-align: right; padding-top: 4px; }
+.tray-kpi span {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 300;
+  color: var(--accent); line-height: 1.5;
+}
+
+/* ── FORMACIÓN ── */
+.formacion-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+}
+.f-intro p {
+  font-size: 15px; color: var(--mid);
+  line-height: 1.85; margin-bottom: 20px;
+}
+.f-intro strong { color: var(--ink); font-weight: 500; }
+.f-list { display: flex; flex-direction: column; }
+.f-item {
+  padding: 22px 0; border-bottom: 1px solid var(--xlight);
+  display: flex; flex-direction: column; gap: 5px;
+}
+.f-item:first-child { padding-top: 0; }
+.f-item h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px; font-weight: 400; color: var(--ink);
+}
+.f-item span { font-size: 12px; color: var(--mid); letter-spacing: 0.3px; }
+.f-metodologias {
+  margin-top: 52px; padding-top: 40px;
+  border-top: 1px solid var(--xlight);
+}
+.f-met-title {
+  font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--mid);
+  margin-bottom: 20px; display: block;
+}
+.f-met-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.f-tag {
+  font-size: 11px; letter-spacing: 0.8px;
+  color: var(--mid); border: 1px solid var(--light);
+  padding: 7px 14px;
+}
+
+/* ── CONTACTO ── */
+.contact-section {
+  padding: 100px 60px;
+  border-top: 1px solid var(--xlight);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.contact-statement {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 300; line-height: 1.1;
+  letter-spacing: -1px; color: var(--ink);
+}
+.contact-statement em { font-style: italic; color: var(--accent); }
+.contact-links { display: flex; flex-direction: column; gap: 0; }
+.c-link {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 0; border-bottom: 1px solid var(--xlight);
+  text-decoration: none; color: var(--ink);
+  transition: opacity 0.2s;
+}
+.c-link:hover { opacity: 0.45; }
+.c-label {
+  font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--mid);
+}
+.c-value { font-size: 14px; color: var(--ink); }
+.c-arrow { font-size: 16px; color: var(--light); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 28px 60px;
+  border-top: 1px solid var(--xlight);
+  display: flex; justify-content: space-between; align-items: center;
+}
+footer span {
+  font-size: 10px; letter-spacing: 1.5px;
+  color: var(--light); text-transform: uppercase;
+}
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Rodrigo Cela Oviedo</span>
+  <ul class="nav-links">
+    <li><a href="#lidero">Liderazgo</a></li>
+    <li><a href="#impacto">Impacto</a></li>
+    <li><a href="#ia">Digital</a></li>
+    <li><a href="#trayectoria">Trayectoria</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Contacto</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-top">
+    <div class="hero-eyebrow">Manager Comercial B2B · Barcelona</div>
+    <h1 class="hero-name">
+      Rodrigo<br>
+      <em>Cela</em><br>
+      Oviedo
+    </h1>
+  </div>
+  <div class="hero-bottom">
+    <p class="hero-statement">
+      Psicólogo de formación,<br>
+      <strong>líder comercial de profesión.</strong><br>
+      Construyo equipos que venden, conecto áreas<br>que no se hablan, y uso datos e IA para llegar al resultado.
+    </p>
+    <div class="hero-right">
+      <span>Fintech · Seguros · Telecom · SaaS</span>
+      <span class="availability">Disponible ahora</span>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFIESTO -->
+<section class="manifiesto reveal" id="manifiesto">
+  <div class="manifiesto-inner">
+    <span class="m-label">Cómo entiendo el liderazgo</span>
+    <p>No creo en dirigir desde arriba. Creo en <em>acompañar</em> — escuchar antes de hablar, entender el contexto de cada persona antes de exigir, dar el ejemplo antes de pedirlo.</p>
+    <p>Pongo <strong>objetivos claros</strong>, doy las herramientas y los recursos, abro el espacio y delego con confianza real. Construyo la autonomía del equipo desde el primer día. A cambio, espero el mismo compromiso que doy.</p>
+    <p>Vengo de la psicología y el coaching — eso me enseñó a leer lo que no se dice, a detectar cuando algo no cuadra antes de que el número lo confirme. Y aprendí el negocio en la práctica: pipeline, forecasting, P&L, conversión. <em>Esa combinación es lo que me hace distinto.</em></p>
+    <div class="m-signoff">— Rodrigo Cela Oviedo</div>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<section class="section reveal" id="numeros">
+  <div class="section-header">
+    <span class="s-num">01</span>
+    <h2 class="s-title">En números</h2>
+  </div>
+  <div class="numeros-row">
+    <div class="n-item">
+      <div class="n-big">70<sup>+</sup></div>
+      <div class="n-label">Personas formadas o lideradas</div>
+      <p class="n-context">Toda la carrera. Argentina y España. Claro, Comercia, Santa Lucía y más.</p>
+    </div>
+    <div class="n-item">
+      <div class="n-big">12<sup>+</sup></div>
+      <div class="n-label">Años liderando equipos</div>
+      <p class="n-context">Telecom, fintech, pagos, seguros. Siempre desde la práctica.</p>
+    </div>
+    <div class="n-item">
+      <div class="n-big">5</div>
+      <div class="n-label">Áreas coordinadas en un proyecto</div>
+      <p class="n-context">Ventas · Impagos · Legal · Onboarding · Marketing. Comercia, 2025.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO LIDERO -->
+<section class="section reveal" id="lidero">
+  <div class="section-header">
+    <span class="s-num">02</span>
+    <h2 class="s-title">Cómo lidero</h2>
+  </div>
+  <div class="lidero-grid">
+    <div class="lidero-cell">
+      <span class="l-num">—</span>
+      <h3>Acompaño antes de exigir</h3>
+      <p>Escucho antes de hablar. Entiendo el contexto de cada persona — su momento, su estado emocional, su punto de partida — antes de dar una directriz. El feedback que doy viene de haberlo visto, no de suponerlo. Coaching activo: escucha de llamadas, 1:1, rutas en campo.</p>
+    </div>
+    <div class="lidero-cell">
+      <span class="l-num">—</span>
+      <h3>Doy herramientas, no solo objetivos</h3>
+      <p>Diseño los scripts, los argumentarios, los procesos y el playbook. Me aseguro de que el equipo tenga todo lo que necesita antes de salir a ejecutar. Un objetivo sin recursos no es un reto — es una barrera que el equipo no debería tener que sortear solo.</p>
+    </div>
+    <div class="lidero-cell">
+      <span class="l-num">—</span>
+      <h3>Delego y confío</h3>
+      <p>Construyo la autonomía del equipo desde el primer día. Adapto mi estilo a cada persona según su nivel de desarrollo — no gestiono a todos igual. Delego con criterio, hago seguimiento sin microgestionar, y mantengo el mismo compromiso que pido.</p>
+    </div>
+    <div class="lidero-cell">
+      <span class="l-num">—</span>
+      <h3>Cuando el número está mal, busco el proceso</h3>
+      <p>Mi primer instinto ante un problema no es buscar un responsable — es buscar la palanca. ¿Dónde está roto el proceso? ¿Qué falla en el sistema? Esa mirada sistémica viene de años de formación en psicología organizacional y liderazgo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO TRANSVERSAL -->
+<section class="section reveal" id="impacto">
+  <div class="section-header">
+    <span class="s-num">03</span>
+    <h2 class="s-title">Impacto transversal</h2>
+  </div>
+  <div class="impacto-layout">
+    <div class="impacto-left">
+      <h3>Conectar áreas que no se hablan entre sí, y liderar el cambio desde ahí.</h3>
+      <p>Mi mayor satisfacción no son los números de mi equipo directo — son los momentos donde detecto un problema que cruza varias áreas del negocio y consigo que todas se muevan juntas hacia la solución, sin que sea formalmente mi función hacerlo.</p>
+      <p>Eso requiere entender el negocio de forma transversal, más allá del área propia. Requiere saber hablar con legal, con marketing, con impagos, con onboarding — cada uno en su lenguaje. Y requiere construir el consenso antes de proponer el cambio.</p>
+      <div class="impacto-tags">
+        <span class="impacto-tag">Ventas</span>
+        <span class="impacto-tag">Impagos</span>
+        <span class="impacto-tag">Legal</span>
+        <span class="impacto-tag">Onboarding</span>
+        <span class="impacto-tag">Marketing</span>
+        <span class="impacto-tag">CaixaBank</span>
+      </div>
+    </div>
+    <div class="impacto-steps">
+      <div class="i-step">
+        <div class="i-dot"></div>
+        <div>
+          <h4>Detección del patrón</h4>
+          <p>Junto a la responsable de impagos, identificamos que clientes con TPV gratuito generaban impago o no cumplían permanencia de forma sistemática. El dato estaba — nadie lo había conectado con el proceso.</p>
+        </div>
+      </div>
+      <div class="i-step">
+        <div class="i-dot"></div>
+        <div>
+          <h4>Falla operativa en onboarding</h4>
+          <p>Revisando con el equipo de onboarding documental, encontramos que en algunos casos se instalaba el TPV sin firma de contrato. El proceso tenía un fallo real.</p>
+        </div>
+      </div>
+      <div class="i-step">
+        <div class="i-dot"></div>
+        <div>
+          <h4>Vacíos legales en el contrato</h4>
+          <p>Con el equipo legal, detectamos que el contrato de comodato no especificaba qué ocurría con el TPV en caso de impago. Dos partes firmaban — Comercia y CaixaBank — y el contrato no lo reflejaba correctamente.</p>
+        </div>
+      </div>
+      <div class="i-step">
+        <div class="i-dot"></div>
+        <div>
+          <h4>Comunicación al cliente desde el inicio</h4>
+          <p>Incorporé al equipo de marketing y comunicación para que el cliente quedara informado desde el primer contacto — no después del problema.</p>
+        </div>
+      </div>
+      <div class="i-step">
+        <div class="i-dot"></div>
+        <div>
+          <h4>Proyecto escalado y estructurado</h4>
+          <p>El proyecto creció hasta involucrar a ambas partes del contrato con nuevo redactado legal, onboarding rediseñado y comunicación inicial revisada. Lo puse en marcha, estructuré los pasos y definí los responsables.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IA Y DIGITAL -->
+<section class="section reveal" id="ia">
+  <div class="section-header">
+    <span class="s-num">04</span>
+    <h2 class="s-title">Digital e IA</h2>
+  </div>
+  <p class="ia-intro">No utilizo la inteligencia artificial como tendencia. La integro como una capa real de trabajo diario — en prospección, análisis, comunicación y formación de equipo. Y voy más allá de las herramientas de usuario: entiendo cómo funcionan bases de datos, despliegue y producto digital, aunque no sea desarrollador técnico. Me adapto con rapidez a herramientas corporativas nuevas.</p>
+  <div class="ia-grid">
+    <div class="ia-cell">
+      <div class="ia-n">01</div>
+      <h3>Prospección y captación</h3>
+      <p>Apollo.io, Snov.io y automatizaciones outbound para identificar, segmentar y contactar empresas con precisión y escala.</p>
+    </div>
+    <div class="ia-cell">
+      <div class="ia-n">02</div>
+      <h3>Análisis y reporting</h3>
+      <p>Procesamiento de datos de pipeline y KPIs para llegar a las reuniones con lectura clara. Sin depender del área de datos para leer mis propios números.</p>
+    </div>
+    <div class="ia-cell">
+      <div class="ia-n">03</div>
+      <h3>Contenido y comunicación</h3>
+      <p>Generación y refinamiento de scripts, argumentarios, emails y materiales comerciales. Con criterio propio — no copiando output sin filtro.</p>
+    </div>
+    <div class="ia-cell">
+      <div class="ia-n">04</div>
+      <h3>Formación de equipo</h3>
+      <p>Diseño de materiales de desarrollo y planes de crecimiento para cada comercial. Personalizado, no genérico.</p>
+    </div>
+  </div>
+  <div class="ia-tools">
+    <span class="ia-tool-tag main">Claude</span>
+    <span class="ia-tool-tag main">ChatGPT</span>
+    <span class="ia-tool-tag main">Copilot</span>
+    <span class="ia-tool-tag main">Apollo.io</span>
+    <span class="ia-tool-tag main">Salesforce</span>
+    <span class="ia-tool-tag main">HubSpot</span>
+    <span class="ia-tool-tag">Snov.io</span>
+    <span class="ia-tool-tag">Figma</span>
+    <span class="ia-tool-tag">Canva</span>
+    <span class="ia-tool-tag">Miro</span>
+    <span class="ia-tool-tag">Supabase</span>
+    <span class="ia-tool-tag">Vercel</span>
+    <span class="ia-tool-tag">Tally.so</span>
+    <span class="ia-tool-tag">Dynamics</span>
+    <span class="ia-tool-tag">G-Sheets / Excel</span>
+  </div>
+</section>
+
+<!-- TRAYECTORIA -->
+<section class="section reveal" id="trayectoria">
+  <div class="section-header">
+    <span class="s-num">05</span>
+    <h2 class="s-title">Trayectoria</h2>
+  </div>
+
+  <div class="tray-item">
+    <div class="tray-period">Ene 2026 — Hoy<br>Barcelona</div>
+    <div class="tray-main">
+      <h3>Manager Comercial</h3>
+      <div class="company">Santa Lucía Seguros</div>
+      <p>Construcción del área comercial desde cero: reclutamiento, formación, diseño de scripts y argumentarios, canal outbound digital con Apollo.io y Snov.io, pipeline en Salesforce. Coaching activo 1:1 y rutas B2B en campo con el equipo.</p>
+    </div>
+    <div class="tray-kpi">
+      <span>9 directos</span>
+      <span>10 indirectos</span>
+    </div>
+  </div>
+
+  <div class="tray-item">
+    <div class="tray-period">Dic 2024 — Nov 2025<br>Barcelona</div>
+    <div class="tray-main">
+      <h3>Sales & Customer Engagement Manager</h3>
+      <div class="company">Comercia Global Payments · Grupo CaixaBank</div>
+      <p>Responsable del equipo de Sales Closing con liderazgo indirecto de Customer Engagement y Ejecutivas de Cuenta. Coordinación transversal de un proyecto de mejora contractual y operativa que involucró cinco áreas y dos empresas.</p>
+    </div>
+    <div class="tray-kpi">
+      <span>+20% ventas</span>
+      <span>15K clientes</span>
+    </div>
+  </div>
+
+  <div class="tray-item">
+    <div class="tray-period">2020 — 2022<br>Argentina</div>
+    <div class="tray-main">
+      <h3>Sales Manager</h3>
+      <div class="company">3D High Definition Car Care</div>
+      <p>Desarrollo comercial B2B ciclo completo. Creación del equipo de vendedores especialistas y estandarización de procesos de captación y seguimiento.</p>
+    </div>
+    <div class="tray-kpi">
+      <span>5 especialistas</span>
+    </div>
+  </div>
+
+  <div class="tray-item">
+    <div class="tray-period">2010 — 2018<br>Argentina</div>
+    <div class="tray-main">
+      <h3>Supervisor de Centro Comercial</h3>
+      <div class="company">AMX Argentina S.A. (Claro · América Móvil)</div>
+      <p>Casi 8 años liderando la operación comercial de sucursal. Escalado interno de comercial a supervisor. Formación continua del equipo en producto, técnicas de venta y atención al cliente. La etapa más extensa y formativa de mi carrera.</p>
+    </div>
+    <div class="tray-kpi">
+      <span>15 personas</span>
+      <span>30+ formados</span>
+    </div>
+  </div>
+</section>
+
+<!-- FORMACIÓN -->
+<section class="section reveal" id="formacion">
+  <div class="section-header">
+    <span class="s-num">06</span>
+    <h2 class="s-title">Cómo me formé</h2>
+  </div>
+  <div class="formacion-layout">
+    <div class="f-intro">
+      <p>Mi perfil de gestión no salió de un aula de administración. Se construyó desde tres pilares que se complementan: <strong>el coaching ontológico y la PNL</strong> me dieron herramientas de liderazgo y lenguaje para el cambio; <strong>la psicología y la psicología social</strong>, la capacidad de leer personas, leer sistemas y entender lo que no se dice; y <strong>las metodologías de venta más años de práctica real</strong> me dieron el dominio del negocio: pipeline, conversión, forecasting, KPIs.</p>
+      <p>A eso sumo formación continua en <strong>marketing digital y captación</strong>, y un uso sofisticado de IA que me permite pensar la comercialización de punta a punta — desde el primer contacto hasta el cierre y la retención.</p>
+    </div>
+    <div>
+      <div class="f-list">
+        <div class="f-item">
+          <h4>Licenciatura en Psicología</h4>
+          <span>Universidad J. F. Kennedy · 2018</span>
+        </div>
+        <div class="f-item">
+          <h4>Psicología Social</h4>
+          <span>Pontificia Universidad Católica Argentina (UCA) · 2013–2015</span>
+        </div>
+        <div class="f-item">
+          <h4>Liderazgo Ontológico & Coaching</h4>
+          <span>ICEBA · 2019 · Coach ontológico certificado</span>
+        </div>
+        <div class="f-item">
+          <h4>Marketing Digital</h4>
+          <span>Educación IT · 2019</span>
+        </div>
+        <div class="f-item">
+          <h4>PNL · Captación digital · Metodologías de venta</h4>
+          <span>Formación continua aplicada a la práctica comercial</span>
+        </div>
+      </div>
+      <div class="f-metodologias">
+        <span class="f-met-title">Marcos y metodologías</span>
+        <div class="f-met-tags">
+          <span class="f-tag">Liderazgo situacional</span>
+          <span class="f-tag">Coaching ontológico</span>
+          <span class="f-tag">SCARF</span>
+          <span class="f-tag">Modelo Lencioni</span>
+          <span class="f-tag">GROW</span>
+          <span class="f-tag">Modelo SBI</span>
+          <span class="f-tag">OKRs</span>
+          <span class="f-tag">PNL</span>
+          <span class="f-tag">SMART</span>
+          <span class="f-tag">Pipeline por etapas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact-section reveal" id="contacto">
+  <h2 class="contact-statement">
+    Si buscás un líder<br>
+    que entienda a la gente<br>
+    <em>y al negocio,</em><br>
+    hablemos.
+  </h2>
+  <div class="contact-links">
+    <a href="mailto:rodrigoalexiscelaoviedo@gmail.com" class="c-link">
+      <span class="c-label">Email</span>
+      <span class="c-value">rodrigoalexiscelaoviedo@gmail.com</span>
+      <span class="c-arrow">→</span>
+    </a>
+    <a href="https://linkedin.com/in/rodrigocelaoviedo" target="_blank" class="c-link">
+      <span class="c-label">LinkedIn</span>
+      <span class="c-value">linkedin.com/in/rodrigocelaoviedo</span>
+      <span class="c-arrow">→</span>
+    </a>
+    <a href="tel:+34624546357" class="c-link">
+      <span class="c-label">Teléfono</span>
+      <span class="c-value">+34 624 546 357</span>
+      <span class="c-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>Rodrigo Cela Oviedo · Barcelona</span>
+  <span>Manager Comercial B2B</span>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
